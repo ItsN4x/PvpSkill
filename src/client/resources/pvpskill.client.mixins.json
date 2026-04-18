@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.ulsters.pvpskill.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"PlayerListHudMixin",
+		"EntityDistanceMixin",
+		"HeldItemRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
