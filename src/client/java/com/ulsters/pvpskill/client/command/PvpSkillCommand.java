@@ -41,6 +41,12 @@ public final class PvpSkillCommand {
 				ctx.getSource().sendFeedback(Text.literal("[PvpSkill] cache cleared").formatted(Formatting.GREEN));
 				return 1;
 			}))
+			.then(literal("config").executes(ctx -> {
+				MinecraftClient.getInstance().send(() ->
+					MinecraftClient.getInstance().setScreen(
+						new com.ulsters.pvpskill.client.screen.PvpSkillConfigScreen(null)));
+				return 1;
+			}))
 			.then(literal("gamemode")
 				.then(argument("gamemode", StringArgumentType.word())
 					.suggests(gamemodeSuggestions())

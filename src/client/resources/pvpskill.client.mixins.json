@@ -5,7 +5,9 @@
 	"client": [
 		"PlayerListHudMixin",
 		"EntityDistanceMixin",
-		"HeldItemRendererMixin"
+		"HeldItemRendererMixin",
+		"GameRendererMixin",
+		"MouseMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
