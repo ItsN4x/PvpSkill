@@ -1,0 +1,46 @@
+{
+	"schemaVersion": 1,
+	"id": "pvpskill",
+	"version": "${version}",
+	"name": "PvpSkill",
+	"description": "Displays MC PvP tier-list rankings (HT1-LT5) from mctiers.com in-game: chat lookups, tab-list badges, HUD widget, and a ModMenu config screen.",
+	"authors": [
+		"Ulsters"
+	],
+	"contact": {
+		"homepage": "https://mctiers.com",
+		"sources": "https://github.com/ItsN4x/PvpSkill",
+		"issues": "https://github.com/ItsN4x/PvpSkill/issues"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/pvpskill/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.ulsters.pvpskill.client.PvpSkillClient"
+		],
+		"modmenu": [
+			"com.ulsters.pvpskill.client.modmenu.PvpSkillModMenu"
+		]
+	},
+	"mixins": [
+		{
+			"config": "pvpskill.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"fabric-api": "*",
+		"minecraft": "~1.21",
+		"java": ">=21"
+	},
+	"recommends": {
+		"modmenu": "*"
+	},
+	"suggests": {
+		"sodium": "*",
+		"vulkanmod": "*",
+		"reeses-sodium-options": "*"
+	}
+}
