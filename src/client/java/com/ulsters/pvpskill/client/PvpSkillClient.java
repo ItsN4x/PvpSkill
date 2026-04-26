@@ -8,6 +8,7 @@ import com.ulsters.pvpskill.client.hud.HudOverlays;
 import com.ulsters.pvpskill.client.hud.TierHudOverlay;
 import com.ulsters.pvpskill.client.input.PvpSkillKeys;
 import com.ulsters.pvpskill.client.state.CombatState;
+import com.ulsters.pvpskill.net.BackendClient;
 import com.ulsters.pvpskill.net.MctiersClient;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -19,6 +20,7 @@ import net.minecraft.client.MinecraftClient;
 public final class PvpSkillClient implements ClientModInitializer {
 	private static PvpSkillConfig config;
 	private static MctiersClient api;
+	private static BackendClient backend;
 	private static ClientTierState state;
 	private static CombatState combat;
 
@@ -26,11 +28,12 @@ public final class PvpSkillClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		config = PvpSkillConfig.load();
 		api = new MctiersClient(config.apiBaseUrl);
+		backend = new BackendClient(config.backendBaseUrl);
 		state = new ClientTierState(api, config);
 		combat = new CombatState();
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-			PvpSkillCommand.register(dispatcher, api, state, config));
+			PvpSkillCommand.register(dispatcher, api, backend, state, config));
 
 		HudRenderCallback.EVENT.register(new TierHudOverlay(state, config));
 		HudRenderCallback.EVENT.register(new HudOverlays(combat));

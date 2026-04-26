@@ -71,12 +71,57 @@ public final class MctiersClient {
 		});
 	}
 
+	/**
+	 * Fetch the overall top-N leaderboard. Each entry is a sparse {@link Profile}
+	 * (only name + uuid + points are guaranteed; rankings map is empty).
+	 */
+	public CompletableFuture<java.util.List<Profile>> fetchOverall(int count) {
+		String url = apiBaseUrl + "/mode/overall?count=" + Math.max(1, Math.min(100, count));
+		HttpRequest req = HttpRequest.newBuilder(URI.create(url))
+			.timeout(REQUEST_TIMEOUT)
+			.header("User-Agent", USER_AGENT)
+			.header("Accept", "application/json")
+			.GET()
+			.build();
+		return http.sendAsync(req, HttpResponse.BodyHandlers.ofString())
+			.thenApply(resp -> {
+				if (resp.statusCode() / 100 != 2) {
+					PvpSkill.LOGGER.warn("mctiers.com returned HTTP {} for {}", resp.statusCode(), url);
+					return java.util.List.<Profile>of();
+				}
+				try {
+					java.util.List<Profile> out = new java.util.ArrayList<>();
+					com.google.gson.JsonArray arr = gson.fromJson(resp.body(), com.google.gson.JsonArray.class);
+					int rank = 1;
+					for (JsonElement el : arr) {
+						if (!el.isJsonObject()) continue;
+						JsonObject o = el.getAsJsonObject();
+						UUID uuid = parseUuid(optString(o, "uuid"));
+						String name = optString(o, "name");
+						String region = optString(o, "region");
+						int points = optInt(o, "points");
+						long overall = o.has("overall") && !o.get("overall").isJsonNull() ? o.get("overall").getAsLong() : rank;
+						out.add(new Profile(uuid, name, region, points, overall, Map.of()));
+						rank++;
+					}
+					return out;
+				} catch (Exception e) {
+					PvpSkill.LOGGER.warn("failed to parse mctiers.com leaderboard from {}: {}", url, e.getMessage());
+					return java.util.List.<Profile>of();
+				}
+			})
+			.exceptionally(err -> {
+				PvpSkill.LOGGER.warn("mctiers.com leaderboard request to {} failed: {}", url, err.getMessage());
+				return java.util.List.of();
+			});
+	}
+
 	public CompletableFuture<Optional<Profile>> fetchByUuid(UUID uuid) {
 		CacheEntry cached = byUuid.get(uuid);
 		if (cached != null && !cached.isExpired()) {
 			return CompletableFuture.completedFuture(cached.profile);
 		}
-		String url = apiBaseUrl + "/profile/" + uuid.toString().replace("-", "");
+		String url = apiBaseUrl + "/profile/" + uuid.toString();
 		return request(url).thenApply(opt -> {
 			byUuid.put(uuid, new CacheEntry(opt));
 			opt.ifPresent(p -> byName.put(p.name().toLowerCase(Locale.ROOT), new CacheEntry(opt)));

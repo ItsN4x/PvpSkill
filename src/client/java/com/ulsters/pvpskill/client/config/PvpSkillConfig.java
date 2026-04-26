@@ -23,6 +23,8 @@ public final class PvpSkillConfig {
 
 	// ───────── Tier list ─────────
 	public String apiBaseUrl = "https://mctiers.com/api/v2";
+	/** PvpSkill backend base URL — used for Discord verify/link, leaderboards, etc. */
+	public String backendBaseUrl = "https://pvpskill-backend.fly.dev";
 	public Gamemode displayGamemode = Gamemode.SWORD;
 	public boolean showTabListBadges = true;
 	public boolean showOwnHudBadge = true;
