@@ -18,7 +18,7 @@ public final class CombatHandler {
     public static void register() {
         AttackEntityCallback.EVENT.register((player, world, hand, target, hitResult) -> {
             Vec3d vec3d;
-            if (!world.isClient) {
+            if (!world.isClient()) {
                 return ActionResult.PASS;
             }
             if (!(target instanceof LivingEntity)) {
@@ -33,7 +33,7 @@ public final class CombatHandler {
                 EntityHitResult eh = hitResult;
                 vec3d = eh.getPos();
             } else {
-                vec3d = target.getPos();
+                vec3d = target.getEntityPos();
             }
             Vec3d hit = vec3d;
             double reach = eye.distanceTo(hit);

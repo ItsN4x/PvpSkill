@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Environment(EnvType.CLIENT)
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
-    @Inject(method = "method_3198", at = @At("HEAD"), cancellable=true)
+    @Inject(method = "tiltViewWhenHurt", at = @At("HEAD"), cancellable=true)
     private void pvpskill$cancelHurtTilt(MatrixStack matrices, float tickDelta, CallbackInfo ci) {
         PvpSkillConfig cfg = PvpSkillClient.config();
         if (cfg != null && cfg.noHurtCamera) {

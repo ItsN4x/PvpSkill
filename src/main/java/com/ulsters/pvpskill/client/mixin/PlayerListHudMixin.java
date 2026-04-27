@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Environment(EnvType.CLIENT)
 @Mixin(PlayerListHud.class)
 public abstract class PlayerListHudMixin {
-    @Inject(method = "method_1918", at = @At("RETURN"), cancellable=true)
+    @Inject(method = "getPlayerName", at = @At("RETURN"), cancellable=true)
     private void pvpskill$prependTier(PlayerListEntry entry, CallbackInfoReturnable<Text> cir) {
         PvpSkillConfig config = PvpSkillClient.config();
         if (config == null || !config.showTabListBadges) {
@@ -29,13 +29,13 @@ public abstract class PlayerListHudMixin {
         if (entry == null || entry.getProfile() == null) {
             return;
         }
-        String name = entry.getProfile().getName();
+        String name = entry.getProfile().name();
         if (name == null) {
             return;
         }
         ClientTierState state = PvpSkillClient.state();
-        state.requestByUuid(entry.getProfile().getId());
-        Optional<Profile> profile = state.peekByUuid(entry.getProfile().getId());
+        state.requestByUuid(entry.getProfile().id());
+        Optional<Profile> profile = state.peekByUuid(entry.getProfile().id());
         if (profile.isEmpty()) {
             profile = state.peekByName(name);
         }

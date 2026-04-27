@@ -15,6 +15,7 @@ import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffectUtil;
@@ -23,7 +24,6 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.StringVisitable;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
-import net.minecraft.util.collection.DefaultedList;
 
 @Environment(EnvType.CLIENT)
 public final class HudOverlays
@@ -125,12 +125,12 @@ implements HudRenderCallback {
             x = this.resolveX(x, sw, 72);
             y = this.resolveY(y, sh, 18);
         }
-        DefaultedList inv = p.getInventory().armor;
+        EquipmentSlot[] armorSlots = new EquipmentSlot[]{EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
         for (int i = 3; i >= 0; --i) {
-            ItemStack stack = (ItemStack)inv.get(i);
+            ItemStack stack = p.getEquippedStack(armorSlots[i]);
             int sx = x + (3 - i) * 18;
             ctx.drawItem(stack, sx, y);
-            ctx.drawItemInSlot(mc.textRenderer, stack, sx, y);
+            ctx.drawStackOverlay(mc.textRenderer, stack, sx, y);
         }
     }
 

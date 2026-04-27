@@ -118,7 +118,7 @@ public final class PvpSkillCommand {
             if (mc.getNetworkHandler() != null) {
                 String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
                 mc.getNetworkHandler().getPlayerList().forEach(e -> {
-                    String n = e.getProfile().getName();
+                    String n = e.getProfile().name();
                     if (n.toLowerCase(Locale.ROOT).startsWith(remaining)) {
                         builder.suggest(n);
                     }

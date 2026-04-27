@@ -31,7 +31,7 @@ public final class InputModeHandler {
         KeyBinding sprintKey = opts.sprintKey;
         KeyBinding sneakKey = opts.sneakKey;
         boolean wantSprint = switch (cfg.sprintMode) {
-            case ALWAYS -> mc.player.input.movementForward > 0.0f && !mc.player.isSneaking();
+            case ALWAYS -> mc.player.input.hasForwardMovement() && !mc.player.isSneaking();
             case TOGGLE -> PvpSkillKeys.isSprintToggled();
             case VANILLA -> false;
         };

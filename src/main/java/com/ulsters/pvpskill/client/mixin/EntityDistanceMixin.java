@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Environment(EnvType.CLIENT)
 @Mixin(Entity.class)
 public abstract class EntityDistanceMixin {
-    @Inject(method = "method_5727", at = @At("HEAD"), cancellable=true)
+    @Inject(method = "shouldRender", at = @At("HEAD"), cancellable=true)
     private void pvpskill$extendRenderDistance(double x, double y, double z, CallbackInfoReturnable<Boolean> cir) {
         double hardCull;
         PvpSkillConfig config = PvpSkillClient.config();

@@ -108,7 +108,7 @@ extends Screen {
         int col1 = this.width / 2 - 205;
         int col2 = this.width / 2 + 5;
         int w = 200;
-        this.add(CyclingButtonWidget.builder((Gamemode g) -> Text.literal(g.displayName())).values(Gamemode.values()).initially(this.config.displayGamemode).build(col1, top, w, 20, Text.literal("Display gamemode"), (b, v) -> {
+        this.add(CyclingButtonWidget.builder((Gamemode g) -> Text.literal(g.displayName()), this.config.displayGamemode).values(Gamemode.values()).build(col1, top, w, 20, Text.literal("Display gamemode"), (b, v) -> {
             this.config.displayGamemode = v;
             PvpSkillClient.onConfigChanged();
         }));
@@ -261,11 +261,11 @@ extends Screen {
         int col1 = this.width / 2 - 205;
         int col2 = this.width / 2 + 5;
         int w = 200;
-        this.add(CyclingButtonWidget.builder((PvpSkillConfig.SprintMode m) -> Text.literal(m.name())).values(PvpSkillConfig.SprintMode.values()).initially(this.config.sprintMode).build(col1, top, w, 20, Text.literal("Sprint mode"), (b, v) -> {
+        this.add(CyclingButtonWidget.builder((PvpSkillConfig.SprintMode m) -> Text.literal(m.name()), this.config.sprintMode).values(PvpSkillConfig.SprintMode.values()).build(col1, top, w, 20, Text.literal("Sprint mode"), (b, v) -> {
             this.config.sprintMode = v;
             PvpSkillClient.onConfigChanged();
         }));
-        this.add(CyclingButtonWidget.builder((PvpSkillConfig.SneakMode m) -> Text.literal(m.name())).values(PvpSkillConfig.SneakMode.values()).initially(this.config.sneakMode).build(col2, top, w, 20, Text.literal("Sneak mode"), (b, v) -> {
+        this.add(CyclingButtonWidget.builder((PvpSkillConfig.SneakMode m) -> Text.literal(m.name()), this.config.sneakMode).values(PvpSkillConfig.SneakMode.values()).build(col2, top, w, 20, Text.literal("Sneak mode"), (b, v) -> {
             this.config.sneakMode = v;
             PvpSkillClient.onConfigChanged();
         }));
